@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="230" viewBox="0 0 720 230"><rect width="720" height="230" rx="18" fill="#101019"/><g font-family="Arial,sans-serif"><text x="32" y="45" font-size="23" font-weight="bold" fill="#a78bfa">🐾 BABLU / CONTRIBUTION EVOLUTION</text><text x="32" y="95" font-size="26" fill="#ffffff">Awaiting first GitHub stats refresh</text><text x="32" y="132" font-size="16" fill="#c7c1da">Verified data will appear here after the workflow runs.</text><rect x="32" y="157" width="656" height="15" rx="7" fill="#302641"/><text x="32" y="201" font-size="14" fill="#9f97ae">No placeholder contribution totals or repository counts.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="385" viewBox="0 0 720 385">
+<rect width="720" height="385" rx="18" fill="#101019"/>
+<g font-family="Arial,sans-serif">
+<text x="32" y="42" fill="#b19aff" font-size="20" font-weight="bold">BABLU / EVOLUTION</text>
+<text x="32" y="82" fill="#ffffff" font-size="27" font-weight="bold">Coding Companion</text>
+<text x="32" y="116" fill="#d4d0e2" font-size="15">Annual contributions: 366  |  Public non-fork repos: 22</text>
+<rect x="32" y="138" width="656" height="13" rx="6" fill="#302641"/>
+<rect x="32" y="138" width="436.2" height="13" rx="6" fill="#aa83f6"/>
+<text x="32" y="184" fill="#b19aff" font-size="15">LANGUAGE MIX / PUBLIC REPOS (FIRST 100)</text>
+<text x="32" y="220" fill="#e3def7" font-size="14">TypeScript</text><rect x="190" y="209" width="84.9" height="11" rx="5" fill="#aa83f6"/><text x="520" y="220" fill="#c7c1da" font-size="14">28.3%</text><text x="32" y="245" fill="#e3def7" font-size="14">JavaScript</text><rect x="190" y="234" width="64.5" height="11" rx="5" fill="#aa83f6"/><text x="520" y="245" fill="#c7c1da" font-size="14">21.5%</text><text x="32" y="270" fill="#e3def7" font-size="14">Python</text><rect x="190" y="259" width="49.5" height="11" rx="5" fill="#aa83f6"/><text x="520" y="270" fill="#c7c1da" font-size="14">16.5%</text><text x="32" y="295" fill="#e3def7" font-size="14">Assembly</text><rect x="190" y="284" width="48.9" height="11" rx="5" fill="#aa83f6"/><text x="520" y="295" fill="#c7c1da" font-size="14">16.3%</text><text x="32" y="320" fill="#e3def7" font-size="14">HTML</text><rect x="190" y="309" width="19.2" height="11" rx="5" fill="#aa83f6"/><text x="520" y="320" fill="#c7c1da" font-size="14">6.4%</text>
+<text x="32" y="366" fill="#9993a9" font-size="12">Refreshed 2026-12-14 · past 12 months · GitHub GraphQL</text>
+</g></svg>
