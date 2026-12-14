@@ -1,0 +1,25 @@
+name: Update BABLU evolution
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update-bablu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch real GitHub stats
+        env:
+          GH_TOKEN: ${{ secrets.BABLU_STATS_TOKEN || github.token }}
+        run: python3 scripts/update.py
+      - name: Publish updated evolution data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/stats.svg assets/stats.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: refresh BABLU evolution stats'
+            git push
+          fi
