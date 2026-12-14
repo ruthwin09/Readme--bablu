@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>BABLU — Ruthwin's 3D coding companion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:radial-gradient(circle at 70% 20%,#30224c,#111321 55%,#080b12);color:#fff}header{padding:20px 5vw;display:flex;justify-content:space-between;gap:18px}a{color:#bfa8ff;text-decoration:none}a:hover{text-decoration:underline}main{min-height:82vh;display:grid;grid-template-columns:minmax(280px,490px) 1fr;gap:10px;align-items:center;padding:3vw 5vw}h1{font-size:clamp(54px,7vw,100px);line-height:1;letter-spacing:-.05em;margin:10px 0;color:#bda1ff}p{color:#c6c4d6;line-height:1.7}.label{color:#75d6ef;letter-spacing:.17em;font-size:12px}.pill{border:1px solid #675c8f;border-radius:22px;padding:8px 12px;display:inline-block;margin:5px 4px 0 0;font-size:13px}button{background:#493577;color:#fff;border:1px solid #a287ed;border-radius:24px;padding:11px 17px;font-size:14px;cursor:pointer}button:hover{background:#634a9c}#view{height:min(76vh,690px);min-height:390px;cursor:grab}#view canvas{width:100%;height:100%;display:block}footer{text-align:center;color:#9790ac;font-size:13px;padding:25px}@media(max-width:850px){main{grid-template-columns:1fr}#view{height:52vh;min-height:380px}}
+</style></head>
+<body><header><strong>🐾 BABLU <small style="color:#a78bfa">/ ruthwin09</small></strong><a href="https://github.com/ruthwin09">GitHub profile ↗</a></header>
+<main><section><div class="label">RUTHWIN'S 3D CODING COMPANION</div><h1>Hey! I'm<br>BABLU.</h1><p>Woof! I'm Ruthwin Bharani's coding pug. I love exploring AI, helping with full-stack ideas, and celebrating every project that gets shipped.</p><p>Drag me to rotate, scroll to zoom, or click below to explore!</p><div><span class="pill">🐾 Pug powered</span><span class="pill">💻 AI & software</span><span class="pill">⚡ Keep building</span></div><p id="status" aria-live="polite">Contribution stage: awaiting live stats</p><button id="spin">Pause rotation</button> <button id="reset">Reset camera</button><p><a href="https://github.com/ruthwin09?tab=repositories">Explore Ruthwin's projects ↗</a></p></section><div id="view" role="img" aria-label="Rotatable three-dimensional cartoon pug with purple headphones and a hoodie"></div></main>
+<footer>Original BABLU mascot • WebGL + Three.js • GitHub Pages required for this viewer</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+const root=document.getElementById('view'),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(37,1,.1,100);
+camera.position.set(6,3.9,8.6);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;root.append(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdce8ff,0x44335c,2.7));
+const light=new THREE.DirectionalLight(0xbfa4ff,3.2);light.position.set(-3,7,5);scene.add(light);
+const accent=new THREE.PointLight(0x58cfff,45,15);accent.position.set(3,3,-1);scene.add(accent);
+const m=c=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.04}),fur=m('#d49a68'),cream=m('#eac094'),ear=m('#48303a'),black=m('#211923'),hood=m('#38305f'),violet=m('#a16ef9'),cyan=m('#6bdaef'),white=m('#ffffff'),pink=m('#ef7795');
+const pug=new THREE.Group();scene.add(pug);
+function oval(x,y,z,sx,sy,sz,mat){const p=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),mat);p.position.set(x,y,z);p.scale.set(sx,sy,sz);pug.add(p);return p}
+function tube(a,b,r,mat){const from=new THREE.Vector3(...a),to=new THREE.Vector3(...b),d=to.clone().sub(from);const p=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),14),mat);p.position.copy(from.add(to).multiplyScalar(.5));p.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());pug.add(p)}
+oval(0,1.06,0,.73,.82,.61,hood);oval(0,2.28,-.1,.90,.80,.69,fur);oval(0,1.67,-.13,.58,.13,.45,violet);
+for(const s of [-1,1]){oval(s*.68,2.87,-.02,.29,.38,.2,ear);oval(s*.37,2.53,-.68,.28,.34,.11,ear);oval(s*.36,2.57,-.79,.16,.20,.08,black);oval(s*.40,2.66,-.856,.052,.055,.025,white);oval(s*.30,2.19,-.71,.33,.27,.26,cream);oval(s*.7,1.16,-.12,.25,.50,.33,hood);oval(s*.77,.81,-.45,.23,.19,.22,fur);oval(s*.42,.53,.02,.30,.38,.37,hood);oval(s*.43,.24,-.49,.28,.18,.40,fur);oval(s*.88,2.48,-.13,.17,.31,.25,cyan);oval(s*1.02,2.48,-.13,.07,.26,.25,violet)}
+oval(0,2.2,-.83,.32,.23,.22,ear);oval(0,2.34,-1.01,.23,.14,.12,black);oval(0,2.06,-1.04,.12,.16,.08,pink);
+for(let i=0;i<18;i++){const a=Math.PI*i/18,b=Math.PI*(i+1)/18;tube([.85*Math.cos(a),2.48+.86*Math.sin(a),0],[.85*Math.cos(b),2.48+.86*Math.sin(b),0],.065,violet)}
+const tail=[[.10,1,.49],[.36,1.31,.75],[.60,1.57,.77],[.78,1.60,.70],[.80,1.40,.65],[.66,1.33,.63]];for(let i=0;i<tail.length-1;i++)tube(tail[i],tail[i+1],.13,fur);
+const platform=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.3,.18,64),m('#2a2143'));platform.position.y=-.13;scene.add(platform);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.58,0);controls.enableDamping=true;controls.minDistance=4;controls.maxDistance=16;controls.update();
+function resize(){let w=root.clientWidth,h=root.clientHeight||400;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}new ResizeObserver(resize).observe(root);resize();
+let spinning=true;document.getElementById('spin').onclick=()=>{spinning=!spinning;document.getElementById('spin').textContent=spinning?'Pause rotation':'Resume rotation'};
+document.getElementById('reset').onclick=()=>{camera.position.set(6,3.9,8.6);controls.target.set(0,1.58,0);controls.update()};
+fetch('../assets/stats.json').then(r=>r.json()).then(d=>{document.getElementById('status').textContent='Contribution stage: '+d.stage+(d.contributions==null?'':' · '+d.contributions+' contributions');if(d.level>=4)violet.color.set('#5ed6ee')}).catch(()=>{});
+const clock=new THREE.Clock();function tick(){requestAnimationFrame(tick);let t=clock.getElapsedTime();if(spinning)pug.rotation.y+=.003;pug.position.y=.025*Math.sin(t*2.5);controls.update();renderer.render(scene,camera)}tick();
+</script></body></html>
